@@ -1,0 +1,27 @@
+import cv2 
+
+img_gray = cv2.imread("./image/cat.jpeg", cv2.IMREAD_GRAYSCALE)
+print("img_gray type: ", type(img_gray))
+print("img_gray shape: ", img_gray.shape) # (500, 500) (가로 , 세로)
+print("img_gray dtype: ", img_gray.dtype)
+
+img_color = cv2.imread("./image/cat.jpeg", cv2.IMREAD_COLOR) # BGR
+print("img_color type: ", type(img_color))
+print("img_color shape: ", img_color.shape) # (500, 500, 3) (가로 , 세로, 채널)
+print("img_color dtype: ", img_color.dtype)
+
+# 컬러와ㅜ 그레이스케 구분
+if len(img_color.shape) == 3:
+    print("컬러 이미지")
+elif len(img_color.shape) == 2:
+    print("그레이 이미지")
+
+#  높이 , 너비 
+h, w = img_color.shape[:2]
+print("이미지의 너비 px:", w)
+print("이미지의 높이 px:", h)
+
+# 특정 값으로 색 정보를 마스킹 (mask)
+img_color[:, :] = (255, 50, 120)
+cv2.imshow("img_color", img_color)
+cv2.waitKey(0)
