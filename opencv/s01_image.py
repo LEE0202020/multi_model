@@ -4,7 +4,7 @@ import cv2
 
 # 그레이스케일 컬러
 # imread : 이미지를 cv2에서 앍어오는 메서드 
-img1 = cv2.imread("./image/cat.jpeg", cv2.IMREAD_GRAYSCALE)
+img1 = cv2.imread("./images/cat.jpeg", cv2.IMREAD_GRAYSCALE)
 
 # Imshow:불러온 이미지를 보여주는 메서드  
 cv2.imshow("img1", img1)

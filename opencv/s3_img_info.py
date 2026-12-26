@@ -1,16 +1,16 @@
 import cv2 
 
-img_gray = cv2.imread("./image/cat.jpeg", cv2.IMREAD_GRAYSCALE)
+img_gray = cv2.imread("./images/cat.jpeg", cv2.IMREAD_GRAYSCALE)
 print("img_gray type: ", type(img_gray))
 print("img_gray shape: ", img_gray.shape) # (500, 500) (가로 , 세로)
 print("img_gray dtype: ", img_gray.dtype)
 
-img_color = cv2.imread("./image/cat.jpeg", cv2.IMREAD_COLOR) # BGR
+img_color = cv2.imread("./images/cat.jpeg", cv2.IMREAD_COLOR) # BGR
 print("img_color type: ", type(img_color))
 print("img_color shape: ", img_color.shape) # (500, 500, 3) (가로 , 세로, 채널)
 print("img_color dtype: ", img_color.dtype)
 
-# 컬러와ㅜ 그레이스케 구분
+# 컬러와 그레이스케일 구분
 if len(img_color.shape) == 3:
     print("컬러 이미지")
 elif len(img_color.shape) == 2:

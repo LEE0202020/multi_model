@@ -2,10 +2,6 @@ import cv2
 import sys
 import os
 
-# video 무료 소스 
-# - https://pixabay.com/ko/videos/
-# - https://www.pexels.com/
-
 # VideoCapture
 cap = cv2.VideoCapture("./videos/cat.mp4")
 
@@ -16,20 +12,20 @@ if not cap.isOpened():
 frame_idx = 0
 
 while True:
-    ret, frame = cap.read()
+    ret , frame = cap.read()
 
     if not ret:
         break
-
+    
     frame_idx += 1
-    # 고정 텍스트 입력
+    # 고정 텍스트 출력 
     cv2.putText(
         frame,
-        "River cat"
+        "River cat",
         (30, 30),
         cv2.FONT_HERSHEY_DUPLEX,
         1,
-        (255, 255, 255)
+        (0, 0, 255)
     )
 
     info_text = f"Frame: {frame_idx}"
@@ -37,8 +33,8 @@ while True:
 
     cv2.imshow("frame", frame)
 
-    if cv2.waitKey(10) ==27:
+    if  cv2.waitKey(10) == 27:
         break
 
 cap.release()
-cv2.destroyWindow()
+cv2.destroyAllWindows()
