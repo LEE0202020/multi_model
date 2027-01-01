@@ -12,17 +12,18 @@ if not cap.isOpened():
 frame_idx = 0
 
 while True:
+    ## 프레임 읽고 없으면 종료 
     ret , frame = cap.read()
-
     if not ret:
         break
-    
+
+    ## 프레임 읽을 때 마다 1씩 늘림 
     frame_idx += 1
     # 고정 텍스트 출력 
     cv2.putText(
         frame,
         "River cat",
-        (30, 30),
+        (30, 50),
         cv2.FONT_HERSHEY_DUPLEX,
         1,
         (0, 0, 255)
